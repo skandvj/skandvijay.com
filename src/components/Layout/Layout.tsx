@@ -13,6 +13,7 @@ import {
   BookOpen,
   GraduationCap,
 } from 'lucide-react';
+import BrandMark from '../Brand/BrandMark';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
@@ -113,9 +114,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               aria-label="Skand Vijay home"
               onClick={() => setIsMenuOpen(false)}
             >
-              <span className="inline-flex h-9 w-9 items-center justify-center bg-accent text-white text-[12px] font-semibold tracking-[0.08em]">
-                SV
-              </span>
+              <BrandMark />
               <span className="hidden sm:block text-sm font-semibold text-ink tracking-tight group-hover:text-ink-secondary transition-colors">
                 Skand Vijay
               </span>
