@@ -40,8 +40,8 @@ const ExperienceRow: React.FC<{
   }, [checkTruncation, exp.summary]);
 
   return (
-    <div className="grid grid-cols-[auto_1fr_auto] gap-4 sm:gap-6 items-start py-5 border-b border-slate-200 hover:bg-white/70 -mx-3 px-3 rounded-lg transition-colors duration-200">
-      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-white border border-slate-200 p-1.5 flex items-center justify-center flex-shrink-0">
+    <div className="grid grid-cols-[auto_1fr_auto] gap-4 sm:gap-6 items-start py-5 border-b border-line hover:bg-canvas-elevated/80 px-1 rounded-lg transition-colors duration-200">
+      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-canvas-elevated border border-line p-1.5 flex items-center justify-center flex-shrink-0">
         <img
           src={exp.logo}
           alt={`${exp.company} logo`}
@@ -51,16 +51,16 @@ const ExperienceRow: React.FC<{
 
       <div className="min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
-          <h3 className="text-base sm:text-lg font-semibold text-slate-900">
+          <h3 className="text-base sm:text-lg font-semibold text-ink">
             {exp.title}
           </h3>
-          <span className="hidden sm:inline text-slate-300">·</span>
-          <p className="text-sm sm:text-base text-slate-600">{exp.company}</p>
+          <span className="hidden sm:inline text-line-strong">·</span>
+          <p className="text-sm sm:text-base text-ink-secondary">{exp.company}</p>
         </div>
 
         <p
           ref={summaryRef}
-          className={`text-sm text-slate-500 mt-0.5 ${isOpen ? '' : 'line-clamp-1'}`}
+          className={`text-sm text-ink-muted mt-0.5 ${isOpen ? '' : 'line-clamp-1'}`}
         >
           {exp.summary}
         </p>
@@ -70,21 +70,21 @@ const ExperienceRow: React.FC<{
             <button
               type="button"
               onClick={onToggle}
-              className="text-xs font-medium text-slate-700 hover:text-slate-900 underline-offset-2 hover:underline"
+              className="text-xs font-medium text-ink-secondary hover:text-ink underline-offset-2 hover:underline"
               aria-expanded={isOpen}
             >
               {isOpen ? 'Less' : 'More'}
             </button>
           )}
-          <p className="text-xs text-slate-400 sm:hidden">{exp.location}</p>
+          <p className="text-xs text-ink-muted sm:hidden">{exp.location}</p>
         </div>
       </div>
 
       <div className="text-right flex-shrink-0 pt-0.5">
-        <p className="text-xs sm:text-sm font-medium text-slate-700 whitespace-nowrap">
+        <p className="text-xs sm:text-sm font-medium text-ink-secondary whitespace-nowrap">
           {exp.period}
         </p>
-        <p className="hidden sm:block text-xs text-slate-400 mt-1 whitespace-nowrap">
+        <p className="hidden sm:block text-xs text-ink-muted mt-1 whitespace-nowrap">
           {exp.location}
         </p>
       </div>
@@ -108,7 +108,7 @@ const Experience: React.FC = () => {
     {
       title: "Graduate Product Consultant",
       company: "Honda Research Institute USA",
-      location: "San Jose, CA",
+      location: "Pittsburgh, PA",
       period: "Aug 2025 - Dec 2026",
       logo: "/images/honda-ri.png",
       summary: "Product consulting on AI research and technology applications"
@@ -127,7 +127,7 @@ const Experience: React.FC = () => {
       location: "Cambridge, MA",
       period: "Jan 2025 - May 2025",
       logo: "/images/mit.svg",
-      summary: "Privacy economics and consumer behavior research"
+      summary: "Privacy economics research with Prof. Alessandro Acquisti"
     },
     {
       title: "Vice President",
@@ -147,38 +147,25 @@ const Experience: React.FC = () => {
     }
   ];
 
-  const education = [
-    {
-      degree: "Master of Information Systems Management",
-      school: "Carnegie Mellon University",
-      detail: "GPA 3.81",
-      logo: "/images/cmu-red-square.png"
-    },
-    {
-      degree: "Bachelor of Technology",
-      school: "Vellore Institute of Technology",
-      detail: "GPA 3.96 · Electronics and Communication Engineering",
-      logo: "/images/vit.png"
-    }
-  ];
-
   return (
-    <section id="experience" className="py-20 lg:py-28 bg-slate-50">
-      <div ref={ref} className="max-w-5xl mx-auto px-6 lg:px-8">
+    <section id="experience" className="section-pad bg-canvas">
+      <div ref={ref} className="section-shell">
         <motion.div
-          className="mb-12"
+          className="mb-12 lg:mb-14"
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-3xl lg:text-5xl font-bold text-slate-900 mb-3">Experience</h2>
-          <p className="text-lg text-slate-600 max-w-2xl">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-medium text-ink tracking-tight mb-3">
+            Experience
+          </h2>
+          <p className="text-lg text-ink-secondary max-w-2xl">
             Developer infrastructure, productivity systems, and AI platforms
           </p>
         </motion.div>
 
         <motion.div
-          className="border-t border-slate-200"
+          className="border-t border-line"
           initial={{ opacity: 0, y: 16 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
@@ -193,36 +180,6 @@ const Experience: React.FC = () => {
               }
             />
           ))}
-        </motion.div>
-
-        <motion.div
-          className="mt-16"
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
-          <h3 className="text-2xl lg:text-3xl font-bold text-slate-900 mb-6">Education</h3>
-          <div className="border-t border-slate-200">
-            {education.map((edu, index) => (
-              <div
-                key={index}
-                className="grid grid-cols-[auto_1fr] gap-4 sm:gap-6 items-start sm:items-center py-5 border-b border-slate-200"
-              >
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-white border border-slate-200 p-1.5 flex items-center justify-center flex-shrink-0">
-                  <img
-                    src={edu.logo}
-                    alt={`${edu.school} logo`}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <h4 className="text-base sm:text-lg font-bold text-slate-900">{edu.school}</h4>
-                  <p className="text-sm text-slate-500">{edu.degree}</p>
-                  <p className="text-sm text-slate-500 mt-0.5">{edu.detail}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         </motion.div>
       </div>
     </section>

@@ -1,19 +1,44 @@
 import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Menu, X, User, Briefcase, Code, FileText, Mail, Award, Camera, BookOpen } from 'lucide-react';
+import {
+  Menu,
+  X,
+  User,
+  Briefcase,
+  Code,
+  FileText,
+  Mail,
+  Camera,
+  BookOpen,
+  GraduationCap,
+} from 'lucide-react';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const location = useLocation();
+  const isHome = location.pathname === '/';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
+    if (!isHome) return;
+
     const handleScroll = () => {
       setScrollY(window.scrollY);
-      
-      // Update active section based on scroll position
-      const sections = ['hero', 'about', 'experience', 'skills', 'projects', 'blog', 'gallery', 'contact'];
-      const currentSection = sections.find(section => {
+
+      const sections = [
+        'hero',
+        'about',
+        'experience',
+        'education',
+        'skills',
+        'projects',
+        'blog',
+        'gallery',
+        'contact',
+      ];
+      const currentSection = sections.find((section) => {
         const element = document.getElementById(section);
         if (element) {
           const rect = element.getBoundingClientRect();
@@ -21,19 +46,29 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         }
         return false;
       });
-      
+
       if (currentSection) {
         setActiveSection(currentSection);
       }
     };
 
     window.addEventListener('scroll', handleScroll);
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isHome]);
+
+  useEffect(() => {
+    if (!isHome) {
+      const onScroll = () => setScrollY(window.scrollY);
+      window.addEventListener('scroll', onScroll);
+      return () => window.removeEventListener('scroll', onScroll);
+    }
+  }, [isHome]);
 
   const navItems = [
     { href: 'about', label: 'About', icon: User },
     { href: 'experience', label: 'Experience', icon: Briefcase },
+    { href: 'education', label: 'Education', icon: GraduationCap },
     { href: 'skills', label: 'Expertise', icon: Code },
     { href: 'projects', label: 'Projects', icon: FileText },
     { href: 'blog', label: 'Blog', icon: BookOpen },
@@ -42,142 +77,150 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   ];
 
   const scrollToSection = (sectionId: string) => {
+    if (!isHome) {
+      window.location.href = `/#${sectionId}`;
+      setIsMenuOpen(false);
+      return;
+    }
     const element = document.getElementById(sectionId);
     if (element) {
       const offsetTop = element.offsetTop - 80;
       window.scrollTo({
         top: offsetTop,
-        behavior: 'smooth'
+        behavior: 'smooth',
       });
     }
     setIsMenuOpen(false);
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Navigation */}
+    <div className="min-h-screen bg-canvas text-ink">
       <motion.nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrollY > 50 
-            ? 'bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-lg' 
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrollY > 40
+            ? 'bg-canvas-elevated/90 backdrop-blur-md border-b border-line shadow-soft'
             : 'bg-transparent'
         }`}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ type: 'spring', stiffness: 100 }}
+        transition={{ type: 'spring', stiffness: 120, damping: 20 }}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            {/* Logo */}
-            <motion.div
-              className="flex-shrink-0"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+        <div className="section-shell">
+          <div className="flex items-center justify-between h-[4.5rem]">
+            <Link
+              to="/"
+              className="flex items-center gap-2.5 group"
+              aria-label="Skand Vijay home"
+              onClick={() => setIsMenuOpen(false)}
             >
-              <button 
-                onClick={() => scrollToSection('hero')}
-                className="text-2xl font-bold text-slate-900 tracking-tight"
-              >
+              <span className="inline-flex h-9 w-9 items-center justify-center bg-accent text-white text-[12px] font-semibold tracking-[0.08em]">
                 SV
-              </button>
-            </motion.div>
+              </span>
+              <span className="hidden sm:block text-sm font-semibold text-ink tracking-tight group-hover:text-ink-secondary transition-colors">
+                Skand Vijay
+              </span>
+            </Link>
 
-            {/* Desktop Navigation */}
-            <div className="hidden lg:block">
-              <div className="flex items-center space-x-8">
-                {navItems.map((item) => (
-                  <motion.button
+            <div className="hidden lg:flex items-center gap-1">
+              {isHome &&
+                navItems.map((item) => (
+                  <button
                     key={item.href}
                     onClick={() => scrollToSection(item.href)}
-                    className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                    className={`relative px-3 py-2 text-[13px] font-medium tracking-tight transition-colors duration-200 ${
                       activeSection === item.href
-                        ? 'text-slate-900'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'text-ink'
+                        : 'text-ink-muted hover:text-ink'
                     }`}
-                    whileHover={{ y: -2 }}
-                    whileTap={{ y: 0 }}
                   >
                     {item.label}
                     {activeSection === item.href && (
                       <motion.div
-                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-slate-900"
+                        className="absolute bottom-0 left-2 right-2 h-px bg-accent"
                         layoutId="activeSection"
                         initial={false}
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        transition={{
+                          type: 'spring',
+                          stiffness: 400,
+                          damping: 32,
+                        }}
                       />
                     )}
-                  </motion.button>
+                  </button>
                 ))}
-              </div>
+              <Link
+                to="/scopemind"
+                className="ml-2 inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-medium text-ink-secondary hover:text-ink transition-colors"
+              >
+                The ScopeMind
+              </Link>
             </div>
 
-            {/* Mobile menu button */}
             <div className="lg:hidden">
-              <motion.button
+              <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-slate-700 hover:text-slate-900 transition-colors duration-200"
-                whileTap={{ scale: 0.95 }}
+                className="text-ink-secondary hover:text-ink transition-colors p-1"
+                aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
               >
-                {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-              </motion.button>
+                {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
         {isMenuOpen && (
           <motion.div
-            className="lg:hidden bg-white/95 backdrop-blur-xl border-t border-slate-200"
+            className="lg:hidden bg-canvas-elevated/95 backdrop-blur-md border-t border-line"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
           >
-            <div className="px-6 py-4 space-y-2">
-              {navItems.map((item) => (
-                <motion.button
-                  key={item.href}
-                  onClick={() => scrollToSection(item.href)}
-                  className="flex items-center space-x-3 w-full text-left px-4 py-3 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-all duration-200"
-                  whileHover={{ x: 5 }}
-                >
-                  <item.icon size={18} />
-                  <span className="font-medium">{item.label}</span>
-                </motion.button>
-              ))}
+            <div className="section-shell py-3 space-y-0.5">
+              {isHome &&
+                navItems.map((item) => (
+                  <button
+                    key={item.href}
+                    onClick={() => scrollToSection(item.href)}
+                    className="flex items-center gap-3 w-full text-left px-3 py-3 text-ink-secondary hover:text-ink hover:bg-canvas-muted transition-colors"
+                  >
+                    <item.icon size={16} />
+                    <span className="text-sm font-medium">{item.label}</span>
+                  </button>
+                ))}
+              <Link
+                to="/scopemind"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center gap-3 w-full text-left px-3 py-3 text-ink-secondary hover:text-ink hover:bg-canvas-muted transition-colors"
+              >
+                <span className="text-sm font-medium">The ScopeMind</span>
+              </Link>
             </div>
           </motion.div>
         )}
       </motion.nav>
 
-      {/* Main Content */}
-      <main>
-        {children}
-      </main>
+      <main>{children}</main>
 
-      {/* Footer */}
-      <footer className="bg-slate-900 text-white py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center">
-            <motion.div
-              className="mb-8"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <h3 className="text-2xl font-bold mb-4 text-white">
+      <footer className="bg-ink text-white section-pad border-t border-ink">
+        <div className="section-shell">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
+            <div>
+              <p className="font-display text-2xl sm:text-3xl text-white mb-2">
                 Skand Vijay
-              </h3>
-              <p className="text-slate-400 text-lg">AI Product Leader & Technical Strategist</p>
-            </motion.div>
-            <motion.p
-              className="text-slate-500"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              © {new Date().getFullYear()} Skand Vijay. All rights reserved.
-            </motion.p>
+              </p>
+              <p className="text-sm text-white/55 max-w-md leading-relaxed">
+                Software Engineer · Developer infrastructure & agentic AI
+              </p>
+              <Link
+                to="/scopemind"
+                className="inline-block mt-4 text-sm text-accent-muted hover:text-white transition-colors"
+              >
+                The ScopeMind
+              </Link>
+            </div>
+            <p className="text-xs text-white/35 tracking-wide">
+              © {new Date().getFullYear()} Skand Vijay
+            </p>
           </div>
         </div>
       </footer>
