@@ -4,6 +4,11 @@ import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement
 import { Line, Doughnut, Bar } from 'react-chartjs-2';
 import { Eye, Users, Clock, Globe, TrendingUp, ArrowUpRight, ArrowDownRight, Calendar, Shield, BarChart3 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import {
+  isAdminAuthenticated,
+  loginAdmin,
+  logoutAdmin,
+} from '../../lib/adminAuth';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, ArcElement, BarElement);
 
@@ -18,19 +23,13 @@ const Dashboard: React.FC = () => {
     bounceRate: 0
   });
 
-  // Simple authentication check
   useEffect(() => {
-    const auth = localStorage.getItem('dashboard_auth');
-    if (auth === 'authenticated') {
-      setIsAuthenticated(true);
-    }
+    setIsAuthenticated(isAdminAuthenticated());
   }, []);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simple password check - in production, use proper authentication
-    if (password === 'skand2024') {
-      localStorage.setItem('dashboard_auth', 'authenticated');
+    if (loginAdmin(password)) {
       setIsAuthenticated(true);
     } else {
       alert('Invalid password');
@@ -38,7 +37,7 @@ const Dashboard: React.FC = () => {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('dashboard_auth');
+    logoutAdmin();
     setIsAuthenticated(false);
     navigate('/');
   };
