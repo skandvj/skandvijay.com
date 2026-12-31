@@ -2,58 +2,47 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 
+const stack = [
+  {
+    label: 'Languages',
+    items: ['Python', 'Go', 'Java', 'TypeScript', 'SQL', 'Bash'],
+  },
+  {
+    label: 'Services and APIs',
+    items: ['FastAPI', 'Spring Boot', 'React', 'Next.js', 'REST', 'GraphQL'],
+  },
+  {
+    label: 'Agents and models',
+    items: ['MCP', 'Claude Code', 'AWS Bedrock', 'LangGraph', 'LLM evaluation', 'RAG'],
+  },
+  {
+    label: 'Data and messaging',
+    items: ['PostgreSQL', 'MySQL', 'Kafka', 'Redis', 'ETL'],
+  },
+  {
+    label: 'Cloud and delivery',
+    items: [
+      'AWS',
+      'Lambda',
+      'Step Functions',
+      'Docker',
+      'Kubernetes',
+      'Helm',
+      'GitHub Actions',
+      'Argo CD',
+    ],
+  },
+  {
+    label: 'Observability and security',
+    items: ['Datadog', 'Prometheus', 'Okta', 'IAM / OIDC'],
+  },
+];
+
 const Skills = () => {
   const { ref, inView } = useInView({
     threshold: 0.15,
     triggerOnce: true,
   });
-
-  const groups = [
-    {
-      title: 'Languages & frameworks',
-      items: [
-        'Python',
-        'Go',
-        'TypeScript',
-        'React',
-        'SQL',
-        'Node.js',
-      ],
-    },
-    {
-      title: 'AI & LLM systems',
-      items: [
-        'RAG pipelines',
-        'Pre-indexing filters',
-        'AI agents',
-        'Prompt evaluation',
-        'Token cost optimization',
-        'LLM tool use',
-      ],
-    },
-    {
-      title: 'Infrastructure & platform',
-      items: [
-        'Internal developer tools',
-        'Agentic SDLC workflows',
-        'CI/CD automation',
-        'API design',
-        'AWS / GCP',
-        'Observability',
-      ],
-    },
-    {
-      title: 'Product & 0→1',
-      items: [
-        'Technical discovery',
-        'Prototype → production',
-        'Roadmapping',
-        'User research',
-        'Experiment design',
-        'Cross-functional delivery',
-      ],
-    },
-  ];
 
   return (
     <section id="skills" className="section-pad bg-canvas">
@@ -68,54 +57,28 @@ const Skills = () => {
             Expertise
           </h2>
           <p className="text-lg text-ink-secondary max-w-2xl">
-            Tools and systems I ship with
+            The working stack
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 gap-x-12 gap-y-10">
-          {groups.map((group, index) => (
+        <div className="border-t border-line">
+          {stack.map((group, index) => (
             <motion.div
-              key={group.title}
-              initial={{ opacity: 0, y: 16 }}
+              key={group.label}
+              className="grid gap-3 border-b border-line py-6 sm:grid-cols-[220px_1fr] sm:items-baseline sm:gap-10 lg:grid-cols-[260px_1fr] lg:py-7"
+              initial={{ opacity: 0, y: 12 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.45, delay: 0.08 * index }}
+              transition={{ duration: 0.4, delay: 0.05 * index }}
             >
-              <h3 className="text-base sm:text-lg font-semibold text-ink mb-4">
-                {group.title}
+              <h3 className="text-sm font-medium tracking-tight text-ink-muted">
+                {group.label}
               </h3>
-              <ul className="space-y-2.5 border-t border-line pt-4">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="text-sm sm:text-base font-medium text-ink leading-snug"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <p className="text-base font-medium leading-relaxed tracking-tight text-ink sm:text-lg">
+                {group.items.join('  ·  ')}
+              </p>
             </motion.div>
           ))}
         </div>
-
-        <motion.div
-          className="mt-14 pt-8 border-t border-line"
-          initial={{ opacity: 0, y: 12 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.45, delay: 0.35 }}
-        >
-          <p className="text-sm text-ink-secondary">
-            Certification:{' '}
-            <a
-              href="https://www.credly.com/badges/dc1bd65a-faa1-45ae-b924-382d7617c024/public_url"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-ink hover:text-accent underline-offset-2 hover:underline"
-            >
-              Professional Scrum Product Owner I
-            </a>
-            <span className="text-ink-muted"> · Scrum.org</span>
-          </p>
-        </motion.div>
       </div>
     </section>
   );
