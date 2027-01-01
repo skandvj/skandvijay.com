@@ -30,6 +30,15 @@ const Projects: React.FC = () => {
       role: 'Founder',
     },
     {
+      title: 'ChangeSafety',
+      summary:
+        'Open-source tool that maps what a code change affects and runs only the checks it needs',
+      image: '/images/changesafety-card.jpg',
+      github: 'https://github.com/skandvj/changesafety',
+      demo: 'https://www.changesafety.com/',
+      tech: ['Open source', 'Python', 'pytest', 'GitHub Actions'],
+    },
+    {
       title: 'Enablement Hub',
       summary:
         'Internal hub where teams find guides, playbooks, tools, and workflows in one place',
