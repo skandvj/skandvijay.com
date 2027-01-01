@@ -2,109 +2,154 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 
-const CODE_SLOTS: { top: string; left?: string; right?: string }[] = [
-  { top: '12%', left: '5%' },
-  { top: '22%', right: '6%' },
-  { top: '38%', left: '4%' },
-  { top: '48%', right: '5%' },
-  { top: '64%', left: '8%' },
-  { top: '76%', right: '8%' },
-  { top: '88%', left: '28%' },
-];
+const NAME = 'SKAND VIJAY';
 
-const CODE_FRAGMENTS = [
-  '01001101 01100001',
-  '11010010 00101101',
-  '00011100 10101011',
-  '#!/bin/zsh',
-  'curl -s api/v1/ship',
-  'git commit -m "ship"',
-  'npm run build && deploy',
-  'docker compose up -d',
-  'kubectl apply -f ./',
-  'await agent.run(task)',
-  'rag.retrieve(query)',
-  'pipeline.optimize()',
-  'go run ./cmd/agent',
-  'python -m infra.deploy',
-  'echo $CMU && whoami',
-];
-
-function scrambleBinary(length = 16) {
-  let out = '';
-  for (let i = 0; i < length; i += 1) {
-    if (i > 0 && i % 8 === 0) out += ' ';
-    out += Math.random() > 0.5 ? '1' : '0';
-  }
-  return out;
-}
-
-function nextCodeLine() {
-  const roll = Math.random();
-  if (roll < 0.4) return scrambleBinary(16);
-  return CODE_FRAGMENTS[Math.floor(Math.random() * CODE_FRAGMENTS.length)];
-}
-
-/** Imperative DOM updates — avoids React re-renders every tick. */
-function CodeField({
-  preferReducedMotion,
-  active,
-}: {
-  preferReducedMotion: boolean;
-  active: boolean;
-}) {
-  const refs = useRef<(HTMLSpanElement | null)[]>([]);
-
-  useEffect(() => {
-    refs.current.forEach((el) => {
-      if (el) el.textContent = nextCodeLine();
-    });
-  }, []);
-
-  useEffect(() => {
-    if (preferReducedMotion || !active) return;
-
-    const id = window.setInterval(() => {
-      // Update 2–3 lines per tick for a lively field
-      const count = 2 + Math.floor(Math.random() * 2);
-      for (let n = 0; n < count; n += 1) {
-        const index = Math.floor(Math.random() * CODE_SLOTS.length);
-        const el = refs.current[index];
-        if (el) el.textContent = nextCodeLine();
-      }
-    }, 120);
-
-    return () => window.clearInterval(id);
-  }, [preferReducedMotion, active]);
-
+function HeroGrid({ active }: { active: boolean }) {
   return (
     <div
-      className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+      className={`hero-field pointer-events-none absolute inset-0 overflow-hidden ${
+        active ? 'hero-field--live' : ''
+      }`}
       aria-hidden="true"
     >
-      {CODE_SLOTS.map((slot, index) => (
-        <span
-          key={index}
-          ref={(node) => {
-            refs.current[index] = node;
-          }}
-          className="absolute font-mono text-[9px] sm:text-[11px] tracking-[0.06em] text-ink/[0.12] whitespace-nowrap max-w-[40vw] truncate"
-          style={{
-            top: slot.top,
-            left: slot.left,
-            right: slot.right,
-          }}
+      <svg
+        className="absolute inset-0 h-full w-full"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <defs>
+          <pattern
+            id="hero-grid-fine"
+            width="32"
+            height="32"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M32 0H0V32"
+              fill="none"
+              stroke="rgba(17,17,17,0.07)"
+              strokeWidth="1"
+            />
+          </pattern>
+          <pattern
+            id="hero-grid-major"
+            width="128"
+            height="128"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M128 0H0V128"
+              fill="none"
+              stroke="rgba(17,17,17,0.11)"
+              strokeWidth="1"
+            />
+          </pattern>
+          <radialGradient id="hero-wash" cx="50%" cy="46%" r="42%">
+            <stop offset="0%" stopColor="rgba(255,255,255,0.55)" />
+            <stop offset="100%" stopColor="rgba(246,246,246,0)" />
+          </radialGradient>
+        </defs>
+
+        <rect width="1440" height="900" fill="url(#hero-grid-fine)" />
+        <rect width="1440" height="900" fill="url(#hero-grid-major)" />
+        <rect width="1440" height="900" fill="url(#hero-wash)" />
+
+        <g className="hero-field__guides" stroke="rgba(17,17,17,0.14)" strokeWidth="1">
+          <line x1="720" y1="0" x2="720" y2="248" />
+          <line x1="720" y1="620" x2="720" y2="900" />
+          <line x1="0" y1="418" x2="248" y2="418" />
+          <line x1="1192" y1="418" x2="1440" y2="418" />
+          <line x1="96" y1="72" x2="96" y2="828" />
+          <line x1="1344" y1="72" x2="1344" y2="828" />
+        </g>
+
+        <g className="hero-field__rings" fill="none" stroke="rgba(17,17,17,0.1)">
+          <ellipse cx="720" cy="418" rx="520" ry="210" />
+          <ellipse cx="720" cy="418" rx="390" ry="156" />
+        </g>
+
+        <g className="hero-field__marks" fill="rgba(17,17,17,0.28)" fontFamily="IBM Plex Sans, sans-serif" fontSize="11" letterSpacing="0.14em">
+          <text x="112" y="64">01</text>
+          <text x="1288" y="64">02</text>
+          <text x="112" y="852">03</text>
+          <text x="1288" y="852">04</text>
+        </g>
+
+        <g className="hero-field__ticks" stroke="rgba(17,17,17,0.22)" strokeWidth="1">
+          <path d="M96 72h18M96 72v18" />
+          <path d="M1344 72h-18M1344 72v18" />
+          <path d="M96 828h18M96 828v-18" />
+          <path d="M1344 828h-18M1344 828v-18" />
+        </g>
+
+        <line
+          className="hero-field__scan"
+          x1="0"
+          y1="0"
+          x2="1440"
+          y2="0"
+          stroke="rgba(17,17,17,0.18)"
+          strokeWidth="1"
         />
-      ))}
+      </svg>
     </div>
   );
 }
 
+function NameFrame({ active }: { active: boolean }) {
+  return (
+    <svg
+      className={`hero-name-frame pointer-events-none absolute inset-0 h-full w-full ${
+        active ? 'hero-name-frame--live' : ''
+      }`}
+      viewBox="0 0 1000 220"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <rect
+        className="hero-frame"
+        x="8"
+        y="8"
+        width="984"
+        height="204"
+        fill="none"
+        stroke="rgba(17,17,17,0.14)"
+        strokeWidth="1"
+      />
+      <rect
+        className="hero-trace"
+        x="8"
+        y="8"
+        width="984"
+        height="204"
+        fill="none"
+        stroke="#111111"
+        strokeWidth="1.5"
+      />
+      <g stroke="rgba(17,17,17,0.35)" strokeWidth="1.2">
+        <path d="M8 8h16M8 8v16" />
+        <path d="M992 8h-16M992 8v16" />
+        <path d="M8 212h16M8 212v-16" />
+        <path d="M992 212h-16M992 212v-16" />
+      </g>
+      <circle className="hero-node hero-node--a" cx="8" cy="8" r="3" />
+      <circle className="hero-node hero-node--b" cx="992" cy="212" r="3" />
+      <line
+        className="hero-scan"
+        x1="8"
+        y1="8"
+        x2="8"
+        y2="212"
+        stroke="rgba(17,17,17,0.32)"
+        strokeWidth="1"
+      />
+    </svg>
+  );
+}
+
 const Hero = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [preferReducedMotion, setPreferReducedMotion] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
   const [heroVisible, setHeroVisible] = useState(true);
   const [pageVisible, setPageVisible] = useState(
     () => typeof document === 'undefined' || !document.hidden
@@ -136,26 +181,6 @@ const Hero = () => {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (preferReducedMotion || !heroVisible) {
-      video.pause();
-      return;
-    }
-
-    const play = async () => {
-      try {
-        await video.play();
-      } catch {
-        // Autoplay can fail; gradient fallback remains visible.
-      }
-    };
-
-    play();
-  }, [preferReducedMotion, videoReady, heroVisible]);
-
   const scrollToNext = () => {
     const aboutSection = document.getElementById('about');
     if (aboutSection) {
@@ -177,7 +202,7 @@ const Hero = () => {
     }
   };
 
-  const codeActive = heroVisible && pageVisible && !preferReducedMotion;
+  const motionActive = heroVisible && pageVisible && !preferReducedMotion;
 
   return (
     <section
@@ -185,49 +210,35 @@ const Hero = () => {
       id="hero"
       className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-canvas"
     >
-      {!preferReducedMotion && (
-        <video
-          ref={videoRef}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-            videoReady ? 'opacity-35' : 'opacity-0'
-          }`}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          onCanPlay={() => setVideoReady(true)}
-          onError={() => setVideoReady(false)}
-        >
-          <source src="/videos/hero-bg.webm" type="video/webm" />
-          <source src="/videos/hero-bg.mp4" type="video/mp4" />
-        </video>
-      )}
-
-      <div className="absolute inset-0 bg-canvas/75" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(255,255,255,0.5),transparent_65%)]" />
-
-      <CodeField
-        preferReducedMotion={preferReducedMotion}
-        active={codeActive}
-      />
-
-      <div className="pointer-events-none absolute left-[8%] right-[8%] top-[22%] h-px bg-ink/10" />
-      <div className="pointer-events-none absolute left-[8%] right-[8%] bottom-[22%] h-px bg-ink/10" />
+      <HeroGrid active={motionActive} />
 
       <div className="relative z-10 w-full section-shell flex flex-col items-center text-center">
-        <h1 className="font-display font-medium text-ink leading-[0.95] tracking-[-0.04em] text-[clamp(2.4rem,9.5vw,7.5rem)] whitespace-nowrap">
-          SKAND VIJAY
-        </h1>
+        <div className="hero-name-stage relative px-6 py-7 sm:px-10 sm:py-9">
+          <NameFrame active={motionActive} />
+          <h1
+            className="hero-name relative font-display font-medium text-ink leading-[0.95] tracking-[-0.04em] text-[clamp(2.4rem,9.5vw,7.5rem)] whitespace-nowrap"
+            aria-label={NAME}
+          >
+            {NAME.split('').map((letter, index) => (
+              <span
+                key={`${letter}-${index}`}
+                className="hero-name__letter"
+                style={{ animationDelay: `${80 + index * 38}ms` }}
+                aria-hidden="true"
+              >
+                {letter === ' ' ? '\u00A0' : letter}
+              </span>
+            ))}
+          </h1>
+        </div>
 
-        <div className="mt-10 sm:mt-12 flex flex-col items-center gap-8 max-w-2xl">
-          <p className="text-lg sm:text-xl text-ink-secondary leading-relaxed">
-            Building developer infrastructure and agentic AI systems that help
-            engineering teams ship faster, with lower cost and higher reliability.
+        <div className="mt-8 sm:mt-10 flex flex-col items-center gap-8 max-w-3xl">
+          <p className="hero-line text-base sm:text-lg text-ink-secondary leading-relaxed">
+            I build developer infrastructure, distributed systems, and full-stack
+            products.
           </p>
 
-          <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3">
+          <div className="hero-actions flex flex-col sm:flex-row flex-wrap justify-center gap-3">
             <button
               type="button"
               onClick={scrollToExperience}
